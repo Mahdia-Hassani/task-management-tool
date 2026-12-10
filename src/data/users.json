@@ -1,1 +1,16 @@
-[]
+[
+  {
+    "id": "USR-0001",
+    "fullName": "Admin",
+    "email": "admin@company.com",
+    "role": "admin",
+    "status": "active"
+  },
+  {
+    "id": "USR-0002",
+    "fullName": "Mahdia Hassani",
+    "email": "ms.hassani.mail@gmail.com",
+    "role": "admin",
+    "status": "active"
+  }
+]

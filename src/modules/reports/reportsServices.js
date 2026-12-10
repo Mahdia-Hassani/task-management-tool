@@ -1,83 +1,46 @@
-function generateReport(tasks) {
-  if (!tasks || tasks.length === 0) {
-    return {
-      totalTasks: 0,
-      completedTasks: 0,
-      pendingTasks: 0,
-      overdueTasks: 0,
-      completionRate: "0.00%",
-    };
-  }
+import { readData } from "../../utils/fileManager.js";
 
-  let completed = 0;
-  let pending = 0;
-  let overdue = 0;
-  const today = new Date();
+export function generateReport() {
+  const tasks = readData("tasks.json") || [];
+  const totalTasks = tasks.length;
 
-  for (let i = 0; i < tasks.length; i++) {
-    const item = tasks[i];
+  const completedTasks = tasks.filter((task) => task.status === "done").length;
 
-    if (item.status === "completed") {
-      completed++;
-    } else if (item.status === "pending") {
-      pending++;
-    }
+  const pendingTasks = tasks.filter((task) => task.status !== "done").length;
 
-    if (
-      item.dueDate &&
-      new Date(item.dueDate) < today &&
-      item.status !== "completed"
-    ) {
-      overdue++;
-    }
-  }
+  const overdueTasks = tasks.filter(
+    (task) =>
+      task.dueDate &&
+      new Date(task.dueDate) < new Date() &&
+      task.status !== "done",
+  ).length;
 
-  const rate = (completed / tasks.length) * 100;
+  const completionRate =
+    totalTasks === 0 ? 0 : (completedTasks / totalTasks) * 100;
 
   return {
-    totalTasks: tasks.length,
-    completedTasks: completed,
-    pendingTasks: pending,
-    overdueTasks: overdue,
-    completionRate: rate.toFixed(2) + "%",
+    totalTasks,
+    completedTasks,
+    pendingTasks,
+    overdueTasks,
+    completionRate: `${completionRate.toFixed(2)}%`,
   };
 }
 
-function countTasksByPriority(tasks) {
-  const report = {};
-  if (!tasks) return report;
-
-  for (const task of tasks) {
-    const p = task.priority ? task.priority : "Unassigned";
-    if (report[p]) {
-      report[p] += 1;
-    } else {
-      report[p] = 1;
-    }
-  }
-  return report;
+export function countTasksByPriority() {
+  const tasks = readData("tasks.json") || [];
+  return tasks.reduce((report, task) => {
+    const priority = task.priority || "Unassigned";
+    report[priority] = (report[priority] || 0) + 1;
+    return report;
+  }, {});
 }
 
-function countTasksByStatus(tasks) {
-  const counts = {};
-  if (!tasks) return counts;
-
-  for (let i = 0; i < tasks.length; i++) {
-    let status = tasks[i].status;
-    if (!status) {
-      status = "Unassigned";
-    }
-
-    if (!counts[status]) {
-      counts[status] = 0;
-    }
-    counts[status]++;
-  }
-  return counts;
+export function countTasksByStatus() {
+  const tasks = readData("tasks.json") || [];
+  return tasks.reduce((report, task) => {
+    const status = task.status || "Unassigned";
+    report[status] = (report[status] || 0) + 1;
+    return report;
+  }, {});
 }
-
-module.exports = {
-  generateReport: generateReport,
-  countTasksByPriority: countTasksByPriority,
-  countTasksByStatus: countTasksByStatus,
-};

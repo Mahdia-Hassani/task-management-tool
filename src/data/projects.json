@@ -1,1 +1,12 @@
-[]
+[
+  {
+    "id": "PRJ-0001",
+    "name": "New test",
+    "description": "Leaning management system",
+    "startDate": "2026-12-12",
+    "members": [
+      "USR-0002"
+    ],
+    "isArchived": false
+  }
+]

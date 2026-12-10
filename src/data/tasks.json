@@ -1,1 +1,16 @@
-[]
+[
+  {
+    "id": "TSK-0001",
+    "projectId": "PRJ-0001",
+    "title": "test",
+    "description": "this is a test",
+    "priority": "urgent",
+    "dueDate": "2027-12-12",
+    "assigneeId": "USR-0002",
+    "status": "in-progress",
+    "labels": [],
+    "createdAt": "2026-12-10T17:09:37.502Z",
+    "updatedAt": "2026-12-10T17:09:37.504Z",
+    "completedAt": null
+  }
+]

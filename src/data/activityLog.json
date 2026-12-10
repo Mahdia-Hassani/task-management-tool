@@ -1,1 +1,46 @@
-[]
+[
+  {
+    "id": "ACT-0001",
+    "userId": "SYSTEM",
+    "projectId": null,
+    "taskId": null,
+    "action": "ADD_USER",
+    "details": "Added user Admin (USR-0001)",
+    "timestamp": "2026-12-10T10:50:17.331Z"
+  },
+  {
+    "id": "ACT-0002",
+    "userId": "USR-0001",
+    "projectId": null,
+    "taskId": null,
+    "action": "ADD_USER",
+    "details": "Added user Mahdia Hassani (USR-0002)",
+    "timestamp": "2026-12-10T10:56:19.675Z"
+  },
+  {
+    "id": "ACT-0003",
+    "userId": "USR-0001",
+    "projectId": null,
+    "taskId": "TSK-0001",
+    "action": "COMMENT_ADDED",
+    "details": "User added a comment to task TSK-0001",
+    "timestamp": "2026-12-10T16:49:52.366Z"
+  },
+  {
+    "id": "ACT-0004",
+    "projectId": "PRJ-0001",
+    "taskId": "TSK-0001",
+    "action": "CREATE_TASK",
+    "details": "Created task: test",
+    "timestamp": "2026-12-10T17:09:37.506Z"
+  },
+  {
+    "id": "ACT-0005",
+    "userId": null,
+    "projectId": "PRJ-0001",
+    "taskId": "TSK-0001",
+    "action": "TASK_MOVED",
+    "details": "Task moved from todo to in-progress",
+    "timestamp": "2026-12-10T17:11:07.380Z"
+  }
+]
