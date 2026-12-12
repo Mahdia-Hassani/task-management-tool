@@ -6,48 +6,68 @@ import { logActivity } from "../../utils/activityLog.js";
 const FILE = "users.json";
 const ROLES = ["admin", "member"];
 
-const getUsers = () => readData(FILE) || [];
-const saveUsers = (users) => writeData(FILE, users);
+function getUsers() {
+  return readData(FILE) || [];
+}
+
+function saveUsers(users) {
+  writeData(FILE, users);
+}
 
 export function getAllUsers(page = 1, limit = 5) {
   const users = getUsers();
-  const safePage = Math.max(1, page);
-  const start = (safePage - 1) * limit;
+  const totalUsers = users.length;
+  const totalPages = Math.max(1, Math.ceil(totalUsers / limit));
+
+  //
+  let currentPage = page < 1 ? 1 : page;
+  if (currentPage > totalPages) {
+    currentPage = totalPages;
+  }
+
+  const start = (currentPage - 1) * limit;
+  const paginatedUsers = users.slice(start, start + limit);
 
   return {
-    users: users.slice(start, start + limit),
-    totalUsers: users.length,
-    totalPages: Math.max(1, Math.ceil(users.length / limit)),
-    currentPage: safePage,
+    users: paginatedUsers,
+    totalUsers,
+    totalPages,
+    currentPage,
   };
 }
 
 export function getUserById(id) {
-  return getUsers().find((u) => u.id === id) || null;
+  const users = getUsers();
+  for (const user of users) {
+    if (user.id === id) return user;
+  }
+  return null;
 }
 
 export function addUser(data, adminId = "SYSTEM") {
-  const { fullName, email, role } = data;
-
-  if (!isNotEmpty(fullName))
+  if (!data || !isNotEmpty(data.fullName)) {
     return { success: false, message: "Name is required." };
-  if (!isValidEmail(email))
+  }
+  if (!isValidEmail(data.email)) {
     return { success: false, message: "Invalid email." };
-  if (!ROLES.includes(role))
+  }
+  if (!ROLES.includes(data.role)) {
     return { success: false, message: "Invalid role." };
+  }
 
   const users = getUsers();
-  const cleanEmail = email.trim().toLowerCase();
+  const email = data.email.trim().toLowerCase();
 
-  if (users.some((u) => u.email === cleanEmail)) {
+  const isDuplicate = users.some((u) => u.email === email);
+  if (isDuplicate) {
     return { success: false, message: "Email already exists." };
   }
 
   const newUser = {
     id: generateId("USR", users),
-    fullName: fullName.trim(),
-    email: cleanEmail,
-    role,
+    fullName: data.fullName.trim(),
+    email,
+    role: data.role,
     status: "active",
   };
 
@@ -64,45 +84,53 @@ export function addUser(data, adminId = "SYSTEM") {
 }
 
 export function searchUsers(text = "") {
-  const query = text.trim().toLowerCase();
   const users = getUsers();
+  const query = String(text).trim().toLowerCase();
 
   if (!query) return users;
 
-  return users.filter(
-    (u) =>
+  return users.filter((u) => {
+    return (
       u.id.toLowerCase().includes(query) ||
       u.fullName.toLowerCase().includes(query) ||
-      u.email.toLowerCase().includes(query),
-  );
+      u.email.toLowerCase().includes(query)
+    );
+  });
 }
 
 export function updateUser(id, data, adminId = "SYSTEM") {
   const users = getUsers();
   const user = users.find((u) => u.id === id);
 
-  if (!user) return { success: false, message: "User not found." };
+  if (!user) {
+    return { success: false, message: "User not found." };
+  }
 
   if (data.fullName !== undefined) {
-    if (!isNotEmpty(data.fullName))
+    if (!isNotEmpty(data.fullName)) {
       return { success: false, message: "Name cannot be empty." };
+    }
     user.fullName = data.fullName.trim();
   }
 
   if (data.email !== undefined) {
-    if (!isValidEmail(data.email))
+    if (!isValidEmail(data.email)) {
       return { success: false, message: "Invalid email." };
+    }
 
-    const cleanEmail = data.email.trim().toLowerCase();
-    const exists = users.some((u) => u.email === cleanEmail && u.id !== id);
-    if (exists) return { success: false, message: "Email already exists." };
+    const email = data.email.trim().toLowerCase();
+    const emailTaken = users.some((u) => u.email === email && u.id !== id);
+    if (emailTaken) {
+      return { success: false, message: "Email already exists." };
+    }
 
-    user.email = cleanEmail;
+    user.email = email;
   }
 
   if (data.role !== undefined) {
-    if (!ROLES.includes(data.role))
+    if (!ROLES.includes(data.role)) {
       return { success: false, message: "Invalid role." };
+    }
     user.role = data.role;
   }
 
@@ -121,9 +149,12 @@ export function deactivateUser(id, adminId = "SYSTEM") {
   const users = getUsers();
   const user = users.find((u) => u.id === id);
 
-  if (!user) return { success: false, message: "User not found." };
-  if (user.status === "deactivated")
+  if (!user) {
+    return { success: false, message: "User not found." };
+  }
+  if (user.status === "deactivated") {
     return { success: false, message: "Already deactivated." };
+  }
 
   user.status = "deactivated";
   saveUsers(users);
@@ -141,9 +172,11 @@ export function getUserProfile(id) {
   const user = getUserById(id);
   if (!user) return null;
 
-  const tasks = readData("tasks.json") || [];
+  const allTasks = readData("tasks.json") || [];
+  const userTasks = allTasks.filter((task) => task.assigneeId === id);
+
   return {
     ...user,
-    tasks: tasks.filter((t) => t.assigneeId === id),
+    tasks: userTasks,
   };
 }
