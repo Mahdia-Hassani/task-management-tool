@@ -70,12 +70,12 @@ task-management-tool/
 
 ## Team Members & Responsibilities
 
-| Developer                      | Module                              | Branch                        |
-| :----------------------------- | :---------------------------------- | :---------------------------- |
-| **Mahdia Hassani** (Team Lead) | User Management & Main Console Menu | `feature/user-management`     |
-| Developer 2                    | Project Management & Login          | `feature/project-management`  |
-| Developer 3                    | Task Management                     | `feature/task-management`     |
-| Developer 4                    | Workflow & Kanban Board             | `feature/workflow-management` |
-| Developer 5                    | Comments & Activity Log             | `feature/comments-activity`   |
-| Developer 6                    | Search, Filter & Labels             | `feature/search-filters`      |
-| Developer 7                    | Reports & Analytics                 | `feature/reports-analytics`   |
+| Developer                       | Module                              | Branch                        |
+| :------------------------------ | :---------------------------------- | :---------------------------- |
+| **Mahdia Hassani** (Team Lead)  | User Management & Main Console Menu | `feature/user-management`     |
+| **Shafiqa Mateen** (Developer2) | Project Management & Login          | `feature/project-management`  |
+| **Sahar Satar** (Developer 3)   | Task Management                     | `feature/task-management`     |
+| **Mahdia Noori** (Developer 4)  | Workflow & Kanban Board             | `feature/workflow-management` |
+| **Saliha Ibrahimi**(Developer5) | Comments & Activity Log             | `feature/comments-activity`   |
+| **Fatima Sultani**(Developer 6) | Search, Filter & Labels             | `feature/search-filters`      |
+| **Lima Karmand** (Developer 7)  | Reports & Analytics                 | `feature/reports-analytics`   |
