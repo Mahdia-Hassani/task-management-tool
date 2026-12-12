@@ -18,41 +18,14 @@ This application helps a software development team organize users, projects, tas
 
 ## Technologies Used
 
-- **Runtime:** Node.js (ES Modules)
+- **Runtime:** Node.js
 - **Built-in Modules:** `fs`, `path`, `readline/promises`
-- **Storage:** Local JSON files (`src/data/`)
+- **Storage:** Local JSON files
 - **Version Control:** Git & GitHub
-
-## Repository Structure
-
-```text
-task-management-tool/
-├── src/
-│   ├── app.js
-│   ├── modules/
-│   │   ├── users/
-│   │   ├── projects/
-│   │   ├── tasks/
-│   │   ├── workflow/
-│   │   ├── comments/
-│   │   ├── search/
-│   │   └── reports/
-│   ├── utils/
-│   │   ├── fileManager.js
-│   │   ├── idGenerator.js
-│   │   ├── validator.js
-│   │   ├── dateHelper.js
-│   │   └── activityLog.js
-│   └── data/
-├── .gitignore
-├── index.js
-├── package.json
-└── README.md
-```
 
 ## How to Run
 
-1. Make sure **Node.js** (v18 or higher) is installed on your computer.
+1. Make sure **Node.js** is installed on your computer.
 2. Clone the repository:
    ```bash
    git clone https://github.com/Mahdia-Hassani/task-management-tool.git
