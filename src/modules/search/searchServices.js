@@ -2,23 +2,36 @@ import { readData, writeData } from "../../utils/fileManager.js";
 import { generateId } from "../../utils/idGenerator.js";
 
 export function createLabel(name, color = "#330808") {
-  const labels = readData("labels.json") || [];
-  const newLabel = {
+  let labels = readData("labels.json") || [];
+  let label = {
     id: generateId("LBL", labels),
     name: name.trim(),
-    color,
+    color: color,
   };
-  labels.push(newLabel);
+  labels.push(label);
   writeData("labels.json", labels);
-  return newLabel;
+  return label;
 }
 
 export function assignLabel(taskId, labelId) {
-  const tasks = readData("tasks.json") || [];
-  const labels = readData("labels.json") || [];
+  let tasks = readData("tasks.json") || [];
+  let labels = readData("labels.json") || [];
 
-  const task = tasks.find((t) => t.id === taskId);
-  const label = labels.find((l) => l.id === labelId);
+  let task = null;
+  for (let i = 0; i < tasks.length; i++) {
+    if (tasks[i].id === taskId) {
+      task = tasks[i];
+      break;
+    }
+  }
+
+  let label = null;
+  for (let i = 0; i < labels.length; i++) {
+    if (labels[i].id === labelId) {
+      label = labels[i];
+      break;
+    }
+  }
 
   if (!task || !label) {
     throw new Error("Task or Label not found.");
@@ -35,87 +48,106 @@ export function assignLabel(taskId, labelId) {
 }
 
 function formatTaskResult(task) {
-  const now = new Date();
-  const isOverdue =
+  let now = new Date();
+  let isOverdue =
     task.dueDate && new Date(task.dueDate) < now && task.status !== "done";
 
-  return {
-    ...task,
-    isOverdue,
-    displayTitle: isOverdue ? `[OVERDUE] ${task.title}` : task.title,
-  };
+  let title = task.title;
+  if (isOverdue) {
+    title = "[OVERDUE] " + task.title;
+  }
+
+  let res = Object.assign({}, task);
+  res.isOverdue = isOverdue;
+  res.displayTitle = title;
+
+  return res;
 }
 
 export function searchTasks(keyword) {
-  const tasks = readData("tasks.json") || [];
-  const lowerKeyword = keyword.toLowerCase().trim();
+  let tasks = readData("tasks.json") || [];
+  let q = keyword.toLowerCase().trim();
+  let results = [];
 
-  const results = tasks.filter((task) => {
-    const inTitle =
-      task.title && task.title.toLowerCase().includes(lowerKeyword);
-    const inDesc =
-      task.description && task.description.toLowerCase().includes(lowerKeyword);
-    return inTitle || inDesc;
-  });
+  for (let i = 0; i < tasks.length; i++) {
+    let task = tasks[i];
+    let inTitle = task.title && task.title.toLowerCase().includes(q);
+    let inDesc = task.description && task.description.toLowerCase().includes(q);
 
-  return results.map(formatTaskResult);
+    if (inTitle || inDesc) {
+      results.push(formatTaskResult(task));
+    }
+  }
+
+  return results;
 }
 
 export function filterTasks(criteria) {
-  const tasks = readData("tasks.json") || [];
-  const now = new Date();
+  let tasks = readData("tasks.json") || [];
+  let now = new Date();
+  let results = [];
 
-  const results = tasks.filter((task) => {
+  for (let i = 0; i < tasks.length; i++) {
+    let task = tasks[i];
+
     if (criteria.priority && task.priority !== criteria.priority) {
-      return false;
+      continue;
     }
 
     if (criteria.projectId && task.projectId !== criteria.projectId) {
-      return false;
+      continue;
     }
 
     if (criteria.status && task.status !== criteria.status) {
-      return false;
+      continue;
     }
 
     if (
       criteria.labelId &&
       (!task.labels || !task.labels.includes(criteria.labelId))
     ) {
-      return false;
+      continue;
     }
 
     if (criteria.isOverdue !== undefined) {
-      const taskOverdue = Boolean(
+      let taskOverdue = Boolean(
         task.dueDate && new Date(task.dueDate) < now && task.status !== "done",
       );
       if (taskOverdue !== criteria.isOverdue) {
-        return false;
+        continue;
       }
     }
-    return true;
-  });
 
-  return results.map(formatTaskResult);
+    results.push(formatTaskResult(task));
+  }
+
+  return results;
 }
 
 export function saveFilter(filterName, criteria) {
-  const savedFilters = readData("savedFilters.json") || [];
-  const newFilter = {
-    id: generateId("FLT", savedFilters),
+  let saved = readData("savedFilters.json") || [];
+  let newFilter = {
+    id: generateId("FLT", saved),
     name: filterName.trim(),
-    criteria,
+    criteria: criteria,
   };
-  savedFilters.push(newFilter);
-  writeData("savedFilters.json", savedFilters);
+  saved.push(newFilter);
+  writeData("savedFilters.json", saved);
   return newFilter;
 }
 
 export function runSavedFilter(filterName) {
-  const savedFilters = readData("savedFilters.json") || [];
-  const found = savedFilters.find(
-    (f) => f.name.toLowerCase() === filterName.trim().toLowerCase(),
-  );
+  let saved = readData("savedFilters.json") || [];
+  let target = filterName.trim().toLowerCase();
+  let found = null;
+
+  for (let i = 0; i < saved.length; i++) {
+    if (saved[i].name.toLowerCase() === target) {
+      found = saved[i];
+      break;
+    }
+  }
+
   if (!found) {
     throw new Error("Saved filter not found.");
   }
