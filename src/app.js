@@ -2,9 +2,9 @@ import readline from "readline/promises";
 import { stdin as input, stdout as output } from "process";
 import * as users from "./modules/users/userService.js";
 import * as projects from "./modules/projects/projectsServices.js";
-import * as tasks from "./modules/tasks/taskService.js";
-import * as workflow from "./modules/workflow/workflowService.js";
-import * as comments from "./modules/comments/commentService.js";
+import * as tasks from "./modules/tasks/taskServices.js";
+import * as workflow from "./modules/workflow/workflowServices.js";
+import * as comments from "./modules/comments/commentsServices.js";
 import * as search from "./modules/search/searchServices.js";
 import * as reports from "./modules/reports/reportsServices.js";
 
