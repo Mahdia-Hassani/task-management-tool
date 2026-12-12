@@ -42,5 +42,83 @@
     "action": "TASK_MOVED",
     "details": "Task moved from todo to in-progress",
     "timestamp": "2026-12-10T17:11:07.380Z"
+  },
+  {
+    "id": "ACT-0006",
+    "userId": "USR-0001",
+    "projectId": null,
+    "taskId": null,
+    "action": "ADD_USER",
+    "details": "Added user Mahdia Hassani (USR-0003)",
+    "timestamp": "2026-12-12T14:16:03.179Z"
+  },
+  {
+    "id": "ACT-0007",
+    "userId": "USR-0001",
+    "projectId": null,
+    "taskId": null,
+    "action": "ADD_USER",
+    "details": "Added user Shafiqa Mateen (USR-0004)",
+    "timestamp": "2026-12-12T14:16:46.314Z"
+  },
+  {
+    "id": "ACT-0008",
+    "userId": "USR-0001",
+    "projectId": null,
+    "taskId": null,
+    "action": "ADD_USER",
+    "details": "Added user Sahar Satar (USR-0005)",
+    "timestamp": "2026-12-12T14:19:58.524Z"
+  },
+  {
+    "id": "ACT-0009",
+    "userId": "USR-0001",
+    "projectId": null,
+    "taskId": null,
+    "action": "ADD_USER",
+    "details": "Added user Mahdia Noori (USR-0006)",
+    "timestamp": "2026-12-12T15:13:46.305Z"
+  },
+  {
+    "id": "ACT-0010",
+    "projectId": "PRJ-0001",
+    "taskId": "TSK-0002",
+    "action": "CREATE_TASK",
+    "details": "Created task: Design Home Page",
+    "timestamp": "2026-12-12T15:25:15.673Z"
+  },
+  {
+    "id": "ACT-0011",
+    "projectId": "PRJ-0001",
+    "taskId": "TSK-0003",
+    "action": "CREATE_TASK",
+    "details": "Created task: fix responsive design",
+    "timestamp": "2026-12-12T15:27:23.041Z"
+  },
+  {
+    "id": "ACT-0012",
+    "projectId": "PRJ-0002",
+    "taskId": "TSK-0004",
+    "action": "CREATE_TASK",
+    "details": "Created task: Setup the project",
+    "timestamp": "2026-12-12T15:31:02.857Z"
+  },
+  {
+    "id": "ACT-0013",
+    "userId": null,
+    "projectId": "PRJ-0001",
+    "taskId": "TSK-0001",
+    "action": "TASK_MOVED",
+    "details": "Task moved from in-progress to review",
+    "timestamp": "2026-12-12T15:33:23.340Z"
+  },
+  {
+    "id": "ACT-0014",
+    "userId": "USR-0001",
+    "projectId": null,
+    "taskId": "TSK-0001",
+    "action": "COMMENT_ADDED",
+    "details": "User added a comment to task TSK-0001",
+    "timestamp": "2026-12-12T15:48:58.015Z"
   }
 ]

@@ -5,8 +5,27 @@
     "description": "Leaning management system",
     "startDate": "2026-12-12",
     "members": [
-      "USR-0002"
+      "USR-0002",
+      "USR-0001"
     ],
+    "isArchived": false
+  },
+  {
+    "id": "PRJ-0002",
+    "name": "E commerce website",
+    "description": "online shoping platform",
+    "startDate": "2026-10-10",
+    "members": [
+      "USR-0003"
+    ],
+    "isArchived": false
+  },
+  {
+    "id": "PRJ-0003",
+    "name": "LMS",
+    "description": "Learning management system",
+    "startDate": "2026-12-12",
+    "members": [],
     "isArchived": false
   }
 ]

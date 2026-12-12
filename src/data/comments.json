@@ -5,5 +5,12 @@
     "userId": "USR-0001",
     "text": "working on it",
     "timestamp": "2026-12-10T16:49:52.363Z"
+  },
+  {
+    "id": "C-0002",
+    "taskId": "TSK-0001",
+    "userId": "USR-0001",
+    "text": "The task completed successfuly",
+    "timestamp": "2026-12-12T15:48:58.013Z"
   }
 ]

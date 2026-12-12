@@ -1,1 +1,16 @@
-[]
+[
+  {
+    "id": "FLT-0001",
+    "name": "High Priority Tasks",
+    "criteria": {
+      "priority": "high"
+    }
+  },
+  {
+    "id": "FLT-0002",
+    "name": "Overdue Tasks",
+    "criteria": {
+      "isOverdue": true
+    }
+  }
+]

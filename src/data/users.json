@@ -12,5 +12,33 @@
     "email": "ms.hassani.mail@gmail.com",
     "role": "admin",
     "status": "active"
+  },
+  {
+    "id": "USR-0003",
+    "fullName": "Mahdia Hassani",
+    "email": "mahdiahassani2009@gmail.com",
+    "role": "admin",
+    "status": "active"
+  },
+  {
+    "id": "USR-0004",
+    "fullName": "Shafiqa Mateen",
+    "email": "shafiqa@gmail.com",
+    "role": "member",
+    "status": "active"
+  },
+  {
+    "id": "USR-0005",
+    "fullName": "Sahar Satar",
+    "email": "sahar@gmail.com",
+    "role": "admin",
+    "status": "active"
+  },
+  {
+    "id": "USR-0006",
+    "fullName": "Mahdia Noori",
+    "email": "noori@gmail.com",
+    "role": "member",
+    "status": "active"
   }
 ]

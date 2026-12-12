@@ -7,10 +7,49 @@
     "priority": "urgent",
     "dueDate": "2027-12-12",
     "assigneeId": "USR-0002",
-    "status": "in-progress",
+    "status": "review",
     "labels": [],
     "createdAt": "2026-12-10T17:09:37.502Z",
     "updatedAt": "2026-12-10T17:09:37.504Z",
     "completedAt": null
+  },
+  {
+    "id": "TSK-0002",
+    "projectId": "PRJ-0001",
+    "title": "Design Home Page",
+    "description": "Create responsive Laouty",
+    "priority": "high",
+    "dueDate": "2026-12-30",
+    "assigneeId": "USR-0002",
+    "status": "todo",
+    "labels": [],
+    "createdAt": "2026-12-12T15:25:15.666Z",
+    "updatedAt": "2026-12-12T15:25:15.670Z"
+  },
+  {
+    "id": "TSK-0003",
+    "projectId": "PRJ-0001",
+    "title": "fix responsive design",
+    "description": "find the issue of the layout",
+    "priority": "urgent",
+    "dueDate": "2026-12-05",
+    "assigneeId": "USR-0003",
+    "status": "todo",
+    "labels": [],
+    "createdAt": "2026-12-12T15:27:23.035Z",
+    "updatedAt": "2026-12-12T15:27:23.035Z"
+  },
+  {
+    "id": "TSK-0004",
+    "projectId": "PRJ-0002",
+    "title": "Setup the project",
+    "description": "setup the project structure",
+    "priority": "medium",
+    "dueDate": "2026-12-18",
+    "assigneeId": "USR-0004",
+    "status": "todo",
+    "labels": [],
+    "createdAt": "2026-12-12T15:31:02.848Z",
+    "updatedAt": "2026-12-12T15:31:02.851Z"
   }
 ]

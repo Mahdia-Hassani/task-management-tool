@@ -1,1 +1,17 @@
-[]
+[
+  {
+    "id": "LBL-0001",
+    "name": "bug",
+    "color": "#ff0000"
+  },
+  {
+    "id": "LBL-0002",
+    "name": "feature",
+    "color": "#008000"
+  },
+  {
+    "id": "LBL-0003",
+    "name": "urgent",
+    "color": "#ffa500"
+  }
+]
